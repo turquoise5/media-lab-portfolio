@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Jana</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #e8eef7;
+      --muted: #9fb3cc;
+      --faint: #6f86a3;
+      --accent: #9cc8f2;
+      --line: rgba(156, 200, 242, 0.22);
+      --card: rgba(8, 20, 42, 0.72);
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #06101f; color: var(--ink); font: 16px/1.6 var(--sans); }
+    #sand-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 18vh 16px 64px; }
+    a { color: var(--accent); }
+    [hidden] { display: none !important; }
+
+    /* ---------- unfolding text ---------- */
+    .lede {
+      max-width: 680px; margin: 0 auto;
+      font: 400 clamp(24px, 3.6vw, 32px)/1.5 var(--serif);
+      text-shadow: 0 1px 12px rgba(2, 8, 20, 0.9);
+    }
+    .unfold {
+      all: unset; cursor: pointer; color: var(--ink);
+      text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em; text-decoration-color: var(--accent);
+      transition: color .2s;
+    }
+    .unfold:hover, .unfold:focus-visible { color: var(--accent); }
+    .unfold:focus-visible { outline: 1px dashed var(--accent); outline-offset: 3px; }
+    .unfold[aria-expanded="true"] { color: var(--accent); }
+    .unfold.spent { text-decoration: none; cursor: default; color: inherit; }
+    .reveal { animation: fade .6s ease both; }
+    @keyframes fade { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+    sup { line-height: 0; }
+    sup a { font: 500 0.5em/0 var(--sans); text-decoration: none; padding: 0 1px; vertical-align: super; }
+
+    /* ---------- project grids ---------- */
+    .panel { margin-top: 56px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .item {
+      background: var(--card); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+    }
+    .item.wide { grid-column: span 2; }
+    .item.full { grid-column: 1 / -1; }
+    .item h3 { font: 500 21px/1.25 var(--serif); margin: 0; }
+    .item .meta { font-size: 13px; color: var(--faint); margin: 2px 0 10px; }
+    .item p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .item .links { margin-top: 12px; display: flex; gap: 14px; font-size: 14px; }
+    .item .links a { text-decoration: none; }
+    .item .links a:hover { text-decoration: underline; }
+    .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; margin-bottom: 14px; border: 1px solid var(--line); }
+    .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .frame.site { aspect-ratio: 16 / 10; background: #fff; }
+    .mini { list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: var(--muted); }
+    .mini li { padding: 6px 0; border-top: 1px solid var(--line); }
+    .mini li:first-child { border-top: 0; padding-top: 0; }
+    .mini b { color: var(--ink); font-weight: 500; }
+    @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .item.wide { grid-column: auto; } main { padding-top: 12vh; } }
+
+    /* hand music */
+    .hm-stage { position: relative; border-radius: 10px; overflow: hidden; background: #040b18; margin-bottom: 14px; border: 1px solid var(--line); aspect-ratio: 16 / 9; display: grid; place-items: center; }
+    .hm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform: scaleX(-1); }
+    .hm-stage video { position: absolute; right: 8px; bottom: 8px; width: 24%; border-radius: 6px; transform: scaleX(-1); opacity: .8; }
+    .hm-start { all: unset; cursor: pointer; position: relative; z-index: 1; font: 500 14px var(--sans); color: var(--ink); border: 1px solid var(--accent); border-radius: 999px; padding: 8px 18px; }
+    .hm-start:hover { background: rgba(156, 200, 242, .12); }
+    .hm-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--faint); }
+    .hm-bar select { font: 13px var(--sans); background: #0b1a33; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+    .hm-bar button { all: unset; cursor: pointer; color: var(--accent); }
+
+    /* ---------- footnotes ---------- */
+    .notes { max-width: 680px; margin: 72px auto 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+    .notes ol { margin: 0; padding-left: 20px; }
+    .notes li { margin-bottom: 8px; }
+    .notes li:target { color: var(--ink); }
+    .notes .credit { margin-top: 12px; color: var(--faint); }
+  </style>
+</head>
+<body>
+  <div id="sand-container" aria-hidden="true"></div>
+
+  <main>
+    <p class="lede">
+      Jana is an <button class="unfold" data-unfold="more" aria-expanded="false">artist</button><span data-part="more" hidden>. Well, sort of. To her, being an artist means having love be her fundamental orientation towards what she does<sup><a href="#fn1" id="r1">1</a></sup>. She builds <button class="unfold" data-panel="technology" aria-expanded="false">technology</button>, does <button class="unfold" data-panel="research" aria-expanded="false">research</button>, <button class="unfold" data-panel="writing" aria-expanded="false">writes</button>, designs, works with <button class="unfold" data-panel="community" aria-expanded="false">community</button>, and helps her sisters make a movie<sup><a href="#fn2" id="r2">2</a></sup>, among other things.</span><span data-part="dot">.</span>
+    </p>
+
+    <!-- ================= TECHNOLOGY ================= -->
+    <section class="panel" data-panel-body="technology" hidden>
+      <div class="grid">
+        <article class="item wide" id="handmusic">
+          <div class="hm-stage" data-hm-stage-wrap>
+            <canvas></canvas>
+            <video playsinline muted></video>
+            <button class="hm-start" data-hm-start>play with your hands ▸</button>
+          </div>
+          <div class="hm-bar" data-hm-stage hidden>
+            <select data-hm-key aria-label="Key">
+              <option value="0">C</option><option value="2">D</option><option value="4">E</option><option value="5">F</option>
+              <option value="7">G</option><option value="9">A</option><option value="11">B</option>
+            </select>
+            <select data-hm-mode aria-label="Mode">
+              <option value="ionian">major</option><option value="aeolian">minor</option><option value="dorian">dorian</option>
+              <option value="mixolydian">mixolydian</option><option value="blues">blues</option>
+            </select>
+            <select data-hm-wave aria-label="Sound">
+              <option value="sine">sine</option><option value="triangle">triangle</option><option value="square">square</option><option value="fatsawtooth">saw</option>
+            </select>
+            <button data-hm-stop hidden>stop</button>
+            <span data-hm-status aria-live="polite"></span>
+          </div>
+          <h3>Hand Music</h3>
+          <p class="meta">TartanHacks 2025 · 3rd place</p>
+          <p>Turns hand gestures into live music. Right hand plays melody and chords; left hand shapes volume and effects.</p>
+          <div class="links"><a href="https://github.com/ebeetles/handmusic" target="_blank" rel="noopener">code</a></div>
+        </article>
+
+        <article class="item">
+          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/dRSSOe91qck" title="Embedded systems demo" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <h3>Embedded systems</h3>
+          <p class="meta">Raspberry Pi Pico · Rust · Fall 2025</p>
+          <p>Sensors, PWM control, async Rust and Wi-Fi-controlled devices, with custom PCBs and 3D-printed parts.</p>
+        </article>
+
+        <article class="item">
+          <h3>Software Engineering Intern</h3>
+          <p class="meta">GE Aerospace · Spring 2026</p>
+          <p>Took an internal AI engineering tool from prototype to production, used daily by 1000+ engineers. AWS Lambda backend, REST APIs, Vue.js frontend.</p>
+        </article>
+
+        <article class="item">
+          <h3>UBS</h3>
+        </article>
+
+        <article class="item">
+          <h3>Open Source Software Developer</h3>
+          <p class="meta">Eclipse Foundation · Summer 2025</p>
+          <p>Supply-chain security for Java: automated feeding Temurin JDK software bills of materials into DependencyTrack, and cut the pipeline's runtime by 95%.</p>
+        </article>
+
+        <article class="item full">
+          <h3 style="margin-bottom:10px">Other hackathons</h3>
+          <ul class="mini">
+            <li><b>#MyBodyMyPPE</b> · EDIE Makeathon, 1st place · body-measured, adjustable protective gear for women in heavy industry</li>
+            <li><b>Arabic Sign Language tool</b> · Fanar Hackathon, 3rd place · live translation between sign, text and speech</li>
+            <li><b>Route optimisation engine</b> · Snoonu Hackathon, 3rd place · cut total delivery distance by ~36%</li>
+            <li><b>Lifelines Hackathon</b> · 5th of 280 participants</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="panel" data-panel-body="research" hidden>
+      <div class="grid">
+        <article class="item wide">
+          <div class="frame site"><iframe src="https://com-web-teal.vercel.app/" title="ComWeb" loading="lazy"></iframe></div>
+          <h3>ComWeb</h3>
+          <p class="meta">Carnegie Mellon University in Qatar · 2025</p>
+          <p>A map of complexity classes, problems and machine models that infers unstated relationships from known ones.</p>
+          <div class="links">
+            <a href="https://com-web-teal.vercel.app/" target="_blank" rel="noopener">open</a>
+            <a href="https://github.com/turquoise5/ComWeb" target="_blank" rel="noopener">code</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <h3>AI Research Intern</h3>
+          <p class="meta">Qatar Computing Research Institute (QCRI) · Summer 2025</p>
+          <p>Multi-agent LLM and retrieval pipelines, and model-editing methods (ROME, causal tracing, LEME) for locating where a model stores a fact.</p>
+          <div class="links"><a href="pdfs/model_editing_poster.pdf" target="_blank" rel="noopener">poster</a></div>
+        </article>
+
+        <article class="item">
+          <h3>Summer Undergraduate Research Apprenticeship</h3>
+          <p class="meta">Carnegie Mellon University · Summer 2024</p>
+          <p>Proved an exponential gap between few-reversal and sweeping two-way nondeterministic finite automata, with Prof. Christos Kapoutsis.</p>
+          <div class="links"><a href="pdfs/automata_research.pdf" target="_blank" rel="noopener">paper</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= WRITING ================= -->
+    <section class="panel" data-panel-body="writing" hidden>
+      <div class="grid">
+        <a class="item" href="https://substack.com/@janasarhan" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <h3>Substack</h3>
+          <p class="meta">essays and fiction</p>
+          <p style="color:var(--accent)">read →</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= COMMUNITY ================= -->
+    <section class="panel" data-panel-body="community" hidden>
+      <div class="grid">
+        <article class="item wide">
+          <h3>Teaching Assistant</h3>
+          <p class="meta">Carnegie Mellon University in Qatar · 2023 – 2026</p>
+          <p>Supported students in Intro to CS, Imperative Computation, Linear Algebra, Functional Programming, and Algorithm Design &amp; Analysis, plus workshops for high school students. Held office hours and recitations, graded work, and organized course logistics.</p>
+        </article>
+        <article class="item">
+          <h3>Director of Communications</h3>
+          <p class="meta">CMU-Q Student Government</p>
+          <p>Leading communications strategy, outreach, and engagement across student-led activities.</p>
+        </article>
+        <article class="item">
+          <h3>Founder, Board Game Club</h3>
+          <p class="meta">CMU-Q</p>
+          <p>Started and grew a community for strategy and tabletop gaming: weekly sessions, tournaments, and collaborative events.</p>
+        </article>
+        <article class="item">
+          <h3>Member, STUCO Committee</h3>
+          <p class="meta">CMU-Q</p>
+          <p>Helping guide and quality-check student-taught courses, from lesson plans to logistics.</p>
+        </article>
+        <article class="item">
+          <h3>Orientation Counselor (×2)</h3>
+          <p class="meta">CMU-Q</p>
+          <p>Guided first-year students through their first week at CMU-Q.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="notes" data-part="notes" hidden>
+      <ol>
+        <li id="fn1">"There were really only two basic, fundamental orientations a person could have toward the world, (1) love and (2) fear, and they couldn't coexist." David Foster Wallace, <i>Good Old Neon</i>. <a href="#r1" aria-label="Back">↩</a></li>
+        <li id="fn2">Among other things. This is just what she was doing before sitting down to write this. <a href="#r2" aria-label="Back">↩</a></li>
+      </ol>
+      <p class="credit">* The format of this page is inspired by <a href="https://daviddemitriafrica.github.io/" target="_blank" rel="noopener">David Africa's website</a>.</p>
+    </aside>
+  </main>
+
+  <script src="sand.js"></script>
+  <script src="handmusic.js"></script>
+  <script>
+    (function () {
+      const $ = (s) => document.querySelector(s);
+      const stopHM = window.mountHandMusic($("#handmusic"));
+
+      // First click: unfold the sentence.
+      const artist = $('[data-unfold="more"]');
+      artist.addEventListener("click", () => {
+        if (artist.classList.contains("spent")) return;
+        artist.setAttribute("aria-expanded", "true");
+        artist.classList.add("spent");
+        artist.tabIndex = -1;
+        $('[data-part="dot"]').hidden = true;
+        for (const el of [$('[data-part="more"]'), $('[data-part="notes"]')]) {
+          el.hidden = false; el.classList.add("reveal");
+        }
+        $('[data-panel="technology"]').focus();
+      });
+
+      // Later clicks: open one grid at a time below the text.
+      const triggers = document.querySelectorAll("[data-panel]");
+      triggers.forEach((btn) => btn.addEventListener("click", () => {
+        const name = btn.dataset.panel;
+        const opening = btn.getAttribute("aria-expanded") !== "true";
+        triggers.forEach((b) => b.setAttribute("aria-expanded", String(opening && b === btn)));
+        document.querySelectorAll("[data-panel-body]").forEach((p) => {
+          const show = opening && p.dataset.panelBody === name;
+          p.hidden = !show;
+          if (show) { p.classList.remove("reveal"); void p.offsetWidth; p.classList.add("reveal"); }
+        });
+        if (!(opening && name === "technology")) stopHM();
+        if (opening) $(`[data-panel-body="${name}"]`).scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+    })();
+  </script>
+</body>
+</html>
