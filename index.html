@@ -70,6 +70,18 @@
     .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; margin-bottom: 14px; border: 1px solid var(--line); }
     .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .frame.site { aspect-ratio: 16 / 10; background: #fff; }
+    .item.full .frame.site { aspect-ratio: 16 / 7; }
+    @media (max-width: 560px) { .item.full .frame.site { aspect-ratio: 4 / 5; } }
+    .thumb { display: block; position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--line); background: #0b1a33; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s; }
+    .thumb:hover img { transform: scale(1.03); }
+    .thumb span { position: absolute; right: 8px; bottom: 8px; font: 500 11px var(--sans); letter-spacing: .04em; color: var(--ink); background: rgba(4, 11, 24, .8); padding: 3px 8px; border-radius: 999px; }
+    .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .label { grid-column: 1 / -1; font: 500 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 18px 0 -4px; }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .item.small h3 { font-size: 18px; }
+    @media (max-width: 860px) { .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid.four { grid-template-columns: 1fr; } }
     .mini { list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: var(--muted); }
     .mini li { padding: 6px 0; border-top: 1px solid var(--line); }
     .mini li:first-child { border-top: 0; padding-top: 0; }
@@ -156,15 +168,33 @@
           <p class="meta">Eclipse Foundation · Summer 2025</p>
           <p>Supply-chain security for Java: automated feeding Temurin JDK software bills of materials into DependencyTrack, and cut the pipeline's runtime by 95%.</p>
         </article>
+      </div>
 
-        <article class="item full">
-          <h3 style="margin-bottom:10px">Other hackathons</h3>
-          <ul class="mini">
-            <li><b>#MyBodyMyPPE</b> · EDIE Makeathon, 1st place · body-measured, adjustable protective gear for women in heavy industry</li>
-            <li><b>Arabic Sign Language tool</b> · Fanar Hackathon, 3rd place · live translation between sign, text and speech</li>
-            <li><b>Route optimisation engine</b> · Snoonu Hackathon, 3rd place · cut total delivery distance by ~36%</li>
-            <li><b>Lifelines Hackathon</b> · 5th of 280 participants</li>
-          </ul>
+      <p class="label" style="margin-top:28px">Other hackathons</p>
+      <div class="grid four" style="margin-top:12px">
+        <article class="item small">
+          <a class="thumb" href="pdfs/edie_slides.pdf" target="_blank" rel="noopener"><img src="previews/edie_slides.jpg" alt="First page of the slides" loading="lazy" /><span>Slides ↗</span></a>
+          <h3>#MyBodyMyPPE</h3>
+          <p class="meta">EDIE Makeathon 2025 · 1st place</p>
+          <p>Body-measured, adjustable protective gear for women in heavy industry.</p>
+        </article>
+        <article class="item small">
+          <div class="thumb"><video src="media/arsl_pitch.mp4" poster="previews/arsl_pitch.jpg" controls preload="none" playsinline></video></div>
+          <h3>Arabic Sign Language tool</h3>
+          <p class="meta">Fanar Hackathon 2025 · 3rd place</p>
+          <p>Live translation between sign language, text and speech.</p>
+        </article>
+        <article class="item small">
+          <a class="thumb" href="pdfs/snoonu_pitch.pdf" target="_blank" rel="noopener"><img src="previews/snoonu_pitch.jpg" alt="First page of the pitch deck" loading="lazy" /><span>Pitch deck ↗</span></a>
+          <h3>Route optimisation</h3>
+          <p class="meta">Snoonu Hackathon 2024 · 3rd place</p>
+          <p>Delivery batching that cut total distance by ~36%.</p>
+        </article>
+        <article class="item small">
+          <a class="thumb" href="pdfs/lifelines_pitch.pdf" target="_blank" rel="noopener"><img src="previews/lifelines_pitch.jpg" alt="First page of the pitch deck" loading="lazy" /><span>Pitch deck ↗</span></a>
+          <h3>Lifelines</h3>
+          <p class="meta">Lifelines Hackathon 2024 · 5th of 280</p>
+          <p>A digital tool for safe childbirth in crisis settings.</p>
         </article>
       </div>
     </section>
@@ -172,7 +202,7 @@
     <!-- ================= RESEARCH ================= -->
     <section class="panel" data-panel-body="research" hidden>
       <div class="grid">
-        <article class="item wide">
+        <article class="item full">
           <div class="frame site"><iframe src="https://com-web-teal.vercel.app/" title="ComWeb" loading="lazy"></iframe></div>
           <h3>ComWeb</h3>
           <p class="meta">Carnegie Mellon University in Qatar · 2025</p>
@@ -184,17 +214,24 @@
         </article>
 
         <article class="item">
+          <a class="thumb" href="pdfs/qcri_poster.pdf" target="_blank" rel="noopener"><img src="previews/qcri_poster.jpg" alt="First page of the poster" loading="lazy" /><span>Poster ↗</span></a>
           <h3>AI Research Intern</h3>
           <p class="meta">Qatar Computing Research Institute (QCRI) · Summer 2025</p>
-          <p>Multi-agent LLM and retrieval pipelines, and model-editing methods (ROME, causal tracing, LEME) for locating where a model stores a fact.</p>
-          <div class="links"><a href="pdfs/model_editing_poster.pdf" target="_blank" rel="noopener">poster</a></div>
+          <p>Swalf: automated Arabic podcast generation with cultural awareness, built on multi-agent LLM and retrieval pipelines.</p>
         </article>
 
         <article class="item">
+          <a class="thumb" href="pdfs/model_editing_poster.pdf" target="_blank" rel="noopener"><img src="previews/model_editing_poster.jpg" alt="First page of the poster" loading="lazy" /><span>Poster ↗</span></a>
+          <h3>Model editing</h3>
+          <p class="meta">QCRI · Summer 2025</p>
+          <p>ROME, causal tracing and LEME: locating where a model stores a fact, and rewriting it.</p>
+        </article>
+
+        <article class="item">
+          <a class="thumb" href="pdfs/automata_research.pdf" target="_blank" rel="noopener"><img src="previews/automata_research.jpg" alt="First page of the paper" loading="lazy" /><span>Paper ↗</span></a>
           <h3>Summer Undergraduate Research Apprenticeship</h3>
           <p class="meta">Carnegie Mellon University · Summer 2024</p>
           <p>Proved an exponential gap between few-reversal and sweeping two-way nondeterministic finite automata, with Prof. Christos Kapoutsis.</p>
-          <div class="links"><a href="pdfs/automata_research.pdf" target="_blank" rel="noopener">paper</a></div>
         </article>
       </div>
     </section>
