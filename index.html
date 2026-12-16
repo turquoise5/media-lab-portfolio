@@ -82,6 +82,14 @@
     .item.small h3 { font-size: 18px; }
     @media (max-width: 860px) { .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .grid.four { grid-template-columns: 1fr; } }
+    .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: -6px 0 14px; }
+    .strip button { all: unset; cursor: pointer; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); opacity: .55; transition: opacity .2s, border-color .2s; }
+    .strip button:hover, .strip button[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
+    .strip button:focus-visible { outline: 1px dashed var(--accent); outline-offset: 2px; }
+    .strip img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .contact { margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .contact a { color: var(--muted); text-decoration: none; }
+    .contact a:hover { color: var(--accent); }
     .mini { list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: var(--muted); }
     .mini li { padding: 6px 0; border-top: 1px solid var(--line); }
     .mini li:first-child { border-top: 0; padding-top: 0; }
@@ -160,11 +168,21 @@
           <p>Sensors, PWM control, async Rust and Wi-Fi-controlled devices, with custom PCBs and 3D-printed parts.</p>
         </article>
 
-        <article class="item">
+
+        <article class="item wide">
+          <a class="thumb" href="https://socrates-w64u.onrender.com/" target="_blank" rel="noopener" data-gallery-main><img src="previews/socrates-lesson.jpg" alt="A Socrates lesson step with an interactive gradient-descent visual" loading="lazy" /><span>Try Socrates ↗</span></a>
+          <div class="strip">
+            <button type="button" aria-label="Show lesson screenshot" aria-pressed="true" data-src="previews/socrates-lesson.jpg"><img src="previews/socrates-lesson.jpg" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Show concept map screenshot" data-src="previews/socrates-concept-map.jpg"><img src="previews/socrates-concept-map.jpg" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Show start screen screenshot" data-src="previews/socrates-start.jpg"><img src="previews/socrates-start.jpg" alt="" loading="lazy" /></button>
+          </div>
           <h3>Socrates</h3>
           <p class="meta">AI tutor · personal project</p>
-          <p>An AI tutor that makes learning harder on purpose: it asks questions instead of giving answers, so you do the thinking.</p>
-          <div class="links"><a href="https://socrates-w64u.onrender.com/" target="_blank" rel="noopener">try it</a></div>
+          <p>Turns any topic, or your own PDFs and slides, into an adaptive lesson with interactive visuals, a code and whiteboard workspace, and a concept map that grows as you learn. It won't hand over answers: it gives hints and counterexamples until you get there.</p>
+          <div class="links">
+            <a href="https://socrates-w64u.onrender.com/" target="_blank" rel="noopener">try it</a>
+            <a href="https://github.com/turquoise5/socrates" target="_blank" rel="noopener">code</a>
+          </div>
         </article>
 
         <article class="item">
@@ -333,6 +351,12 @@
         <li id="fn1">"There were really only two basic, fundamental orientations a person could have toward the world, (1) love and (2) fear, and they couldn't coexist." David Foster Wallace, <i>Good Old Neon</i>. <a href="#r1" aria-label="Back">↩</a></li>
         <li id="fn2">Among other things. This is just what she was doing before sitting down to write this. <a href="#r2" aria-label="Back">↩</a></li>
       </ol>
+      <p class="contact">
+        <a href="mailto:janahamdynagla@gmail.com">email</a>
+        <a href="https://github.com/turquoise5" target="_blank" rel="noopener">github</a>
+        <a href="https://www.linkedin.com/in/jana-ahmed-36ab33246/" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://www.goodreads.com/user/show/102445452-jana" target="_blank" rel="noopener">goodreads</a>
+      </p>
       <p class="credit"><b>* The format of this page is inspired by <a href="https://daviddemitriafrica.github.io/" target="_blank" rel="noopener">David Africa's website</a>.</b></p>
     </aside>
   </main>
@@ -350,6 +374,13 @@
     (function () {
       const $ = (s) => document.querySelector(s);
       const stopHM = window.mountHandMusic($("#handmusic"));
+      document.querySelectorAll(".strip").forEach((strip) => {
+        const main = strip.previousElementSibling.querySelector("img");
+        strip.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+          main.src = b.dataset.src;
+          strip.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+        }));
+      });
       const bgDialog = $("[data-bg-dialog]");
       $("[data-bg-open]").addEventListener("click", () => bgDialog.showModal());
       bgDialog.addEventListener("click", (e) => { if (e.target === bgDialog) bgDialog.close(); });
