@@ -2,11 +2,8 @@
 // to plain JavaScript so it can run inside this page. Same gesture mappings.
 // Libraries load only when the visitor presses Start.
 (function () {
-  const LIBS = [
-    "https://cdn.jsdelivr.net/npm/tone@14.8.26/build/Tone.js",
-    "https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js",
-    "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js",
-  ];
+  const TONE_JS = "https://cdn.jsdelivr.net/npm/tone@14.8.26/build/Tone.js";
+  const HANDS_JS = "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js";
   const HANDS_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/";
 
   const SCALES = {
@@ -45,8 +42,8 @@
     const waveSel = root.querySelector("[data-hm-wave]");
     const ctx = canvas.getContext("2d");
 
-    let camera = null, hands = null, synth = null, chordSynth = null, fx = [];
-    let running = false;
+    let hands = null, synth = null, chordSynth = null, fx = [];
+    let running = false, unbindPointer = null;
 
     function scale() {
       const shift = parseInt(keySel.value, 10) || 0;
@@ -55,7 +52,8 @@
 
     function teardown() {
       running = false;
-      try { camera && camera.stop(); } catch (e) {}
+      if (unbindPointer) { unbindPointer(); unbindPointer = null; }
+      canvas.style.transform = "";
       const stream = video.srcObject;
       if (stream) stream.getTracks().forEach((t) => t.stop());
       video.srcObject = null;
@@ -69,11 +67,21 @@
 
     async function start() {
       startBtn.disabled = true;
-      status.textContent = "Loading the hand tracker…";
+      // Ask for the camera ourselves, so a missing or blocked camera falls back
+      // to mouse/touch play instead of an error pop-up.
+      let stream = null;
       try {
-        for (const src of LIBS) await loadScript(src);
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+        }
+      } catch (e) { stream = null; }
+      status.textContent = stream ? "Loading the hand tracker…" : "Loading…";
+      try {
+        await loadScript(TONE_JS);
+        if (stream) await loadScript(HANDS_JS);
         await Tone.start();
       } catch (e) {
+        if (stream) stream.getTracks().forEach((t) => t.stop());
         status.textContent = "Couldn't load the libraries. Check your connection and try again.";
         startBtn.disabled = false;
         return;
@@ -95,6 +103,14 @@
       chordSynth.volume.value = -15;
 
       let volume = 0, rootIndex = null, currChord = [], playing = false;
+
+      stage.hidden = false;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.round(rect.width); canvas.height = Math.round(rect.height);
+      running = true;
+      startBtn.hidden = true; stopBtn.hidden = false; startBtn.disabled = false;
+
+      if (!stream) { pointerMode(T, gsFn => gsFn, panner); return; }
 
       hands = hands || new window.Hands({ locateFile: (f) => HANDS_BASE + f });
       hands.setOptions({ maxNumHands: 2, modelComplexity: 1, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
@@ -160,23 +176,58 @@
         }
       });
 
-      stage.hidden = false;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = Math.round(rect.width); canvas.height = Math.round(rect.height);
-      running = true;
-      camera = new window.Camera(video, {
-        onFrame: async () => { if (running) await hands.send({ image: video }); },
-        width: 640, height: 480,
-      });
-      try {
-        await camera.start();
-        status.textContent = "Show both hands to the camera.";
-        startBtn.hidden = true; stopBtn.hidden = false;
-      } catch (e) {
-        status.textContent = "Camera access was blocked, so Hand Music can't see your hands.";
-        teardown();
-      }
-      startBtn.disabled = false;
+      video.srcObject = stream;
+      try { await video.play(); } catch (e) {}
+      status.textContent = "Show both hands to the camera.";
+      const pump = async () => {
+        if (!running) return;
+        if (video.readyState >= 2) { try { await hands.send({ image: video }); } catch (e) {} }
+        requestAnimationFrame(pump);
+      };
+      pump();
+    }
+
+    // No camera: play with the mouse or a finger. Height = pitch, left/right = pan.
+    function pointerMode(T, _unused, panner) {
+      status.textContent = "No camera found, so play with your mouse or finger: press and drag.";
+      canvas.style.transform = "none";
+      const w = canvas.width, h = canvas.height;
+      let down = false, trail = [];
+      const paint = () => {
+        if (!running) return;
+        ctx.fillStyle = "rgba(4, 11, 24, 0.25)"; ctx.fillRect(0, 0, w, h);
+        trail.forEach((p, i) => {
+          ctx.fillStyle = `rgba(156, 200, 242, ${(i + 1) / trail.length})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4 + (i / trail.length) * 6, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(paint);
+      };
+      ctx.fillStyle = "#040b18"; ctx.fillRect(0, 0, w, h);
+      paint();
+      const play = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        trail.push({ x: x * w, y: y * h }); if (trail.length > 24) trail.shift();
+        if (!down) return;
+        const gs = scale();
+        const i = Math.max(0, Math.min(gs.length - 1, gs.length - 1 - Math.floor(y * gs.length)));
+        panner.pan.value = Math.max(-1, Math.min(1, x * 2 - 1));
+        synth.triggerAttack(T.Frequency(gs[i], "midi").toNote());
+      };
+      const onDown = (e) => { down = true; canvas.setPointerCapture(e.pointerId); play(e); };
+      const onUp = () => { down = false; synth && synth.triggerRelease(); };
+      canvas.addEventListener("pointerdown", onDown);
+      canvas.addEventListener("pointermove", play);
+      canvas.addEventListener("pointerup", onUp);
+      canvas.addEventListener("pointercancel", onUp);
+      canvas.style.touchAction = "none";
+      unbindPointer = () => {
+        canvas.removeEventListener("pointerdown", onDown);
+        canvas.removeEventListener("pointermove", play);
+        canvas.removeEventListener("pointerup", onUp);
+        canvas.removeEventListener("pointercancel", onUp);
+        canvas.style.touchAction = "";
+      };
     }
 
     waveSel.addEventListener("change", () => { if (synth) synth.oscillator.type = waveSel.value; });

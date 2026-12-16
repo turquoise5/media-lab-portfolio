@@ -104,7 +104,15 @@
     .notes ol { margin: 0; padding-left: 20px; }
     .notes li { margin-bottom: 8px; }
     .notes li:target { color: var(--ink); }
-    .notes .credit { margin-top: 12px; color: var(--faint); }
+    .notes .credit { margin-top: 12px; color: var(--muted); }
+    .notes .credit b { font-weight: 600; color: var(--ink); }
+    .about-bg { position: fixed; right: 14px; bottom: 12px; z-index: 5; font: 12px var(--sans); color: var(--muted); background: rgba(4, 11, 24, .7); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    .about-bg:hover { color: var(--ink); border-color: var(--accent); }
+    .bg-note { max-width: 420px; background: #0b1a33; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; font-size: 15px; }
+    .bg-note::backdrop { background: rgba(2, 8, 20, .6); }
+    .bg-note p { margin: 0 0 12px; }
+    .bg-note form { text-align: right; margin: 8px 0 0; }
+    .bg-note button { font: 13px var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -112,7 +120,7 @@
 
   <main>
     <p class="lede">
-      Jana is an <button class="unfold" data-unfold="more" aria-expanded="false">artist</button><span data-part="more" hidden>. Well, sort of. To her, being an artist means having love be her fundamental orientation towards what she does<sup><a href="#fn1" id="r1">1</a></sup>. She builds <button class="unfold" data-panel="technology" aria-expanded="false">technology</button>, does <button class="unfold" data-panel="research" aria-expanded="false">research</button>, <button class="unfold" data-panel="writing" aria-expanded="false">writes</button>, designs, works with <button class="unfold" data-panel="community" aria-expanded="false">community</button>, and helps her sisters make a movie<sup><a href="#fn2" id="r2">2</a></sup>, among other things.</span><span data-part="dot">.</span>
+      Jana is an <button class="unfold" data-unfold="more" aria-expanded="false">artist</button><span data-part="more" hidden>. Well, sort of. To her, being an artist means having love be her fundamental orientation towards what she does<sup><a href="#fn1" id="r1">1</a></sup>. She builds <button class="unfold" data-panel="technology" aria-expanded="false">technology</button>, does <button class="unfold" data-panel="research" aria-expanded="false">research</button>, <button class="unfold" data-panel="writing" aria-expanded="false">writes</button>, designs, works with <button class="unfold" data-panel="community" aria-expanded="false">community</button>, and helps her 8-year-old sister make a short film<sup><a href="#fn2" id="r2">2</a></sup>, among other things.</span><span data-part="dot">.</span>
     </p>
 
     <!-- ================= TECHNOLOGY ================= -->
@@ -153,20 +161,28 @@
         </article>
 
         <article class="item">
+          <h3>Socrates</h3>
+          <p class="meta">AI tutor · personal project</p>
+          <p>An AI tutor that makes learning harder on purpose: it asks questions instead of giving answers, so you do the thinking.</p>
+          <div class="links"><a href="https://socrates-w64u.onrender.com/" target="_blank" rel="noopener">try it</a></div>
+        </article>
+
+        <article class="item">
           <h3>Software Engineering Intern</h3>
           <p class="meta">GE Aerospace · Spring 2026</p>
           <p>Took an internal AI engineering tool from prototype to production, used daily by 1000+ engineers. AWS Lambda backend, REST APIs, Vue.js frontend.</p>
         </article>
 
         <article class="item">
-          <h3>UBS</h3>
-          <p>Risk calculations.</p>
-        </article>
-
-        <article class="item">
           <h3>Open Source Software Developer</h3>
           <p class="meta">Eclipse Foundation · Summer 2025</p>
           <p>Supply-chain security for Java: automated feeding Temurin JDK software bills of materials into DependencyTrack, and cut the pipeline's runtime by 95%.</p>
+          <div class="links"><a href="https://github.com/adoptium/temurin-build/" target="_blank" rel="noopener">code</a></div>
+        </article>
+
+        <article class="item">
+          <h3>UBS</h3>
+          <p>Risk calculations.</p>
         </article>
       </div>
 
@@ -202,14 +218,24 @@
     <!-- ================= RESEARCH ================= -->
     <section class="panel" data-panel-body="research" hidden>
       <div class="grid">
-        <article class="item full">
-          <div class="frame site"><iframe src="https://com-web-teal.vercel.app/" title="ComWeb" loading="lazy"></iframe></div>
+        <article class="item">
+          <a class="thumb" href="https://com-web-teal.vercel.app/" target="_blank" rel="noopener"><img src="previews/comweb.jpg" alt="ComWeb's query page" loading="lazy" /><span>Open ComWeb ↗</span></a>
           <h3>ComWeb</h3>
           <p class="meta">Carnegie Mellon University in Qatar · 2025</p>
           <p>A map of complexity classes, problems and machine models that infers unstated relationships from known ones.</p>
           <div class="links">
-            <a href="https://com-web-teal.vercel.app/" target="_blank" rel="noopener">open</a>
             <a href="https://github.com/turquoise5/ComWeb" target="_blank" rel="noopener">code</a>
+          </div>
+        </article>
+
+        <article class="item wide">
+          <a class="thumb" href="research/cot-monitoring/"><img src="previews/cot_monitoring.jpg" alt="Chart of reward-hacking rates from the experiment" loading="lazy" style="object-fit:contain;background:#fff" /><span>Write-up ↗</span></a>
+          <h3>Chain-of-thought monitoring and reward hacking</h3>
+          <p class="meta">Independent experiment · October 2026</p>
+          <p>Does telling a model its reasoning is being watched change how often it games its reward on its own initiative? A small experiment on DeepSeek-R1.</p>
+          <div class="links">
+            <a href="research/cot-monitoring/">read</a>
+            <a href="https://github.com/turquoise5/mats-app" target="_blank" rel="noopener">code and logs</a>
           </div>
         </article>
 
@@ -217,7 +243,7 @@
           <a class="thumb" href="pdfs/qcri_poster.pdf" target="_blank" rel="noopener"><img src="previews/qcri_poster.jpg" alt="First page of the poster" loading="lazy" /><span>Poster ↗</span></a>
           <h3>AI Research Intern</h3>
           <p class="meta">Qatar Computing Research Institute (QCRI) · Summer 2025</p>
-          <p>Swalf: automated Arabic podcast generation with cultural awareness, built on multi-agent LLM and retrieval pipelines.</p>
+          <p>Swalf: a multi-agent pipeline that produces culturally aware Arabic podcasts end to end, with research, scriptwriting and narration agents working together.</p>
         </article>
 
         <article class="item">
@@ -307,9 +333,16 @@
         <li id="fn1">"There were really only two basic, fundamental orientations a person could have toward the world, (1) love and (2) fear, and they couldn't coexist." David Foster Wallace, <i>Good Old Neon</i>. <a href="#r1" aria-label="Back">↩</a></li>
         <li id="fn2">Among other things. This is just what she was doing before sitting down to write this. <a href="#r2" aria-label="Back">↩</a></li>
       </ol>
-      <p class="credit">* The format of this page is inspired by <a href="https://daviddemitriafrica.github.io/" target="_blank" rel="noopener">David Africa's website</a>.</p>
+      <p class="credit"><b>* The format of this page is inspired by <a href="https://daviddemitriafrica.github.io/" target="_blank" rel="noopener">David Africa's website</a>.</b></p>
     </aside>
   </main>
+
+  <button class="about-bg" type="button" data-bg-open>what is this background?</button>
+  <dialog class="bg-note" data-bg-dialog>
+    <p>Every frame, the wind lifts grains of sand, carries them downwind and drops them, more readily where sand already sits. Ripples form and slowly migrate on their own.</p>
+    <p>It's a cellular-automaton model of wind-blown dunes, after <a href="https://doi.org/10.1130/0091-7613(1995)023%3C1107:EDCSAA%3E2.3.CO;2" target="_blank" rel="noopener">B. T. Werner's 1995 paper in <i>Geology</i></a>.</p>
+    <form method="dialog"><button>close</button></form>
+  </dialog>
 
   <script src="sand.js"></script>
   <script src="handmusic.js"></script>
@@ -317,6 +350,9 @@
     (function () {
       const $ = (s) => document.querySelector(s);
       const stopHM = window.mountHandMusic($("#handmusic"));
+      const bgDialog = $("[data-bg-dialog]");
+      $("[data-bg-open]").addEventListener("click", () => bgDialog.showModal());
+      bgDialog.addEventListener("click", (e) => { if (e.target === bgDialog) bgDialog.close(); });
 
       // First click: unfold the sentence.
       const artist = $('[data-unfold="more"]');
