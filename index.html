@@ -61,6 +61,9 @@
     .item h3 { font: 500 21px/1.25 var(--serif); margin: 0; }
     .item .meta { font-size: 13px; color: var(--faint); margin: 2px 0 10px; }
     .item p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    a.item.post { text-decoration: none; color: inherit; transition: border-color .2s; }
+    a.item.post:hover { border-color: var(--accent); }
+    a.item.post:hover h3 { color: var(--accent); }
     .item .links { margin-top: 12px; display: flex; gap: 14px; font-size: 14px; }
     .item .links a { text-decoration: none; }
     .item .links a:hover { text-decoration: underline; }
@@ -145,6 +148,7 @@
 
         <article class="item">
           <h3>UBS</h3>
+          <p>Risk calculations.</p>
         </article>
 
         <article class="item">
@@ -198,10 +202,34 @@
     <!-- ================= WRITING ================= -->
     <section class="panel" data-panel-body="writing" hidden>
       <div class="grid">
-        <a class="item" href="https://substack.com/@janasarhan" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
-          <h3>Substack</h3>
-          <p class="meta">essays and fiction</p>
-          <p style="color:var(--accent)">read →</p>
+        <a class="item post" href="https://janahamdy.substack.com/p/i-graduated-six-months-ago" target="_blank" rel="noopener">
+          <h3>I graduated six months ago</h3>
+          <p class="meta">Nov 2026</p>
+        </a>
+        <a class="item post" href="https://janahamdy.substack.com/p/the-funeral" target="_blank" rel="noopener">
+          <h3>The Funeral</h3>
+          <p class="meta">Nov 2026</p>
+          <p>A short story</p>
+        </a>
+        <a class="item post" href="https://janahamdy.substack.com/p/why-writing-is-the-only-thing-i-want" target="_blank" rel="noopener">
+          <h3>why writing is the only thing i want to do and why writing terrifies me</h3>
+          <p class="meta">Jul 2026</p>
+          <p>I have been avoiding writing for a very long time now.</p>
+        </a>
+        <a class="item post" href="https://janahamdy.substack.com/p/i-dont-know-how-to-live-at-the-intersection" target="_blank" rel="noopener">
+          <h3>i don’t know how to live at the intersection of all my realities</h3>
+          <p class="meta">Jun 2026</p>
+          <p>third-culture kids, digital spaces, language and alienation</p>
+        </a>
+        <a class="item post" href="https://janahamdy.substack.com/p/cruel-summer-is-the-greatest-summer" target="_blank" rel="noopener">
+          <h3>Cruel Summer is the Greatest Summer Song of All Time</h3>
+          <p class="meta">Jun 2026</p>
+          <p>Love as a disease, desire as death, in Shakespeare and Taylor Swift</p>
+        </a>
+        <a class="item post" href="https://janahamdy.substack.com/p/a-day-in-the-life-of-a-nurse" target="_blank" rel="noopener">
+          <h3>A Day in the Life of a Nurse</h3>
+          <p class="meta">May 2025</p>
+          <p>The most careful thing I do every day is make my bed.</p>
         </a>
       </div>
     </section>
